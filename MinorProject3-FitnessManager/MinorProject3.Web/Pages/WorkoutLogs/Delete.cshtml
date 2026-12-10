@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model MinorProject3.Web.Pages.WorkoutLogs.DeleteModel
+
+<h1>Delete Workout Log</h1>
+
+<h4>Are you sure you want to delete this workout log?</h4>
+
+<div class="mb-3">
+    <p><strong>Log ID:</strong> @Model.WorkoutLog.WorkoutLogId</p>
+    <p><strong>Client ID:</strong> @Model.WorkoutLog.ClientId</p>
+    <p><strong>Exercise ID:</strong> @Model.WorkoutLog.ExerciseId</p>
+    <p><strong>Status ID:</strong> @Model.WorkoutLog.WorkoutStatusId</p>
+    <p><strong>Date:</strong> @Model.WorkoutLog.WorkoutDate.ToShortDateString()</p>
+    <p><strong>Sets:</strong> @Model.WorkoutLog.Sets</p>
+    <p><strong>Reps:</strong> @Model.WorkoutLog.Reps</p>
+    <p><strong>Weight:</strong> @Model.WorkoutLog.WeightKg kg</p>
+    <p><strong>Notes:</strong> @Model.WorkoutLog.Notes</p>
+</div>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+</form>

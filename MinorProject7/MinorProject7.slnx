@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MinorProject7.Business/MinorProject7.Business.csproj" />
+  <Project Path="MinorProject7.Data/MinorProject7.Data.csproj" />
+  <Project Path="MinorProject7.Desktop/MinorProject7.Desktop.csproj" />
+</Solution>

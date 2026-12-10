@@ -1,0 +1,135 @@
+
+@page
+@model MinorProject3.Web.Pages.PlanExercises.IndexModel
+
+<h1>Plan Exercises</h1>
+<p>Assign exercises to training plans and manage their sets and reps.</p>
+
+<hr />
+
+<form method="post" asp-page-handler="Load">
+    <label>Select Training Plan</label>
+    <select asp-for="SelectedPlanId" class="form-select"
+            onchange="this.form.submit()">
+        @foreach (var plan in Model.TrainingPlans)
+        {
+            <option value="@plan.TrainingPlanId">
+                @plan.PlanName
+            </option>
+        }
+    </select>
+</form>
+
+<hr />
+
+<h3>Add Exercise to Plan</h3>
+
+<form method="post" asp-page-handler="Add">
+    <div class="mb-3">
+        <label>Training Plan</label>
+        <select asp-for="NewPlanExercise.TrainingPlanId" class="form-select">
+            @foreach (var plan in Model.TrainingPlans)
+            {
+                <option value="@plan.TrainingPlanId"
+                        selected="@(plan.TrainingPlanId == Model.SelectedPlanId)">
+                    @plan.PlanName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Exercise</label>
+        <select asp-for="NewPlanExercise.ExerciseId" class="form-select">
+            @foreach (var exercise in Model.Exercises)
+            {
+                <option value="@exercise.ExerciseId">
+                    @exercise.ExerciseName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Sets</label>
+        <input asp-for="NewPlanExercise.Sets" type="number"
+               class="form-control" value="3" min="1" />
+    </div>
+
+    <div class="mb-3">
+        <label>Reps</label>
+        <input asp-for="NewPlanExercise.Reps" type="number"
+               class="form-control" value="10" min="1" />
+    </div>
+
+    <div class="mb-3">
+        <label>Order Number</label>
+        <input asp-for="NewPlanExercise.OrderNumber" type="number"
+               class="form-control" value="1" min="1" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Exercise</button>
+</form>
+
+<hr />
+
+<h3>Exercises in Selected Plan</h3>
+
+@if (Model.PlanExercises.Count == 0)
+{
+    <p>No exercises assigned to this plan yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Exercise ID</th>
+                <th>Sets</th>
+                <th>Reps</th>
+                <th>Order</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PlanExercises)
+            {
+                <tr>
+                    <td>@item.ExerciseId</td>
+                    <td colspan="3">
+                        <form method="post" asp-page-handler="Update"
+                              class="d-flex gap-2">
+                            <input type="hidden" name="trainingPlanId"
+                                   value="@item.TrainingPlanId" />
+                            <input type="hidden" name="exerciseId"
+                                   value="@item.ExerciseId" />
+
+                            <input type="number" name="sets"
+                                   value="@item.Sets" class="form-control"
+                                   min="1" />
+                            <input type="number" name="reps"
+                                   value="@item.Reps" class="form-control"
+                                   min="1" />
+                            <input type="number" name="orderNumber"
+                                   value="@item.OrderNumber" class="form-control"
+                                   min="1" />
+
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Update
+                            </button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" asp-page-handler="Delete"
+                              asp-route-trainingPlanId="@item.TrainingPlanId"
+                              asp-route-exerciseId="@item.ExerciseId">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Remove
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

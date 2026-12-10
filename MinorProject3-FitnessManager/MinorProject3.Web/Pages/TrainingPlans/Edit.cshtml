@@ -1,0 +1,55 @@
+
+@page "{id:int}"
+@model MinorProject3.Web.Pages.TrainingPlans.EditModel
+
+@{
+    ViewData["Title"] = "Edit Training Plan";
+}
+
+<h1>Edit Training Plan</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Plan.TrainingPlanId" />
+
+    <div class="mb-3">
+        <label asp-for="Plan.PlanName" class="form-label">Plan Name</label>
+        <input asp-for="Plan.PlanName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.ClientId" class="form-label">Client</label>
+        <select asp-for="Plan.ClientId" class="form-select" required>
+            @foreach (var client in Model.Clients)
+            {
+                <option value="@client.ClientId">
+                    @client.FirstName @client.LastName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.TrainerId" class="form-label">Trainer</label>
+        <select asp-for="Plan.TrainerId" class="form-select" required>
+            @foreach (var trainer in Model.Trainers)
+            {
+                <option value="@trainer.TrainerId">
+                    @trainer.FirstName @trainer.LastName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.StartDate" class="form-label">Start Date</label>
+        <input asp-for="Plan.StartDate" type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.DurationWeeks" class="form-label">Duration (Weeks)</label>
+        <input asp-for="Plan.DurationWeeks" type="number" min="1" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Plan</button>
+    <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+</form>

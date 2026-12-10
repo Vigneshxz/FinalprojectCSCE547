@@ -1,0 +1,1145 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MinorProject7.Desktop.ViewModels"
+        xmlns:models="using:MinorProject7.Desktop.Models"
+        x:Class="MinorProject7.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Fitness Manager"
+        Width="1200"
+        Height="760"
+        MinWidth="1000"
+        MinHeight="650"
+        Background="#101512"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid ColumnDefinitions="235,*">
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#171E19">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="22">
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="FITNESS"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="#8DAA94"/>
+                    <TextBlock Text="MANAGER"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Foreground="#F2F5F2"/>
+                    <Border Height="1"
+                            Background="#303B33"
+                            Margin="0,16,0,12"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="10">
+                    <TextBlock Text="WORKSPACE"
+                               Foreground="#718078"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Margin="8,8,0,8"/>
+
+                    <Button Content="▦    Dashboard"
+                            Command="{Binding ShowDashboardCommand}"
+                            HorizontalContentAlignment="Left"
+                            Background="#26382B"
+                            Foreground="#B8E6C1"
+                            Padding="13"
+                            CornerRadius="7"/>
+
+                    <Button Content="♙    Clients"
+                            Command="{Binding ShowClientsCommand}"
+                            HorizontalContentAlignment="Left"
+                            Background="#26382B"
+                            Foreground="#B8E6C1"
+                            Padding="13"
+                            CornerRadius="7"/>
+
+                    <Button Content="♟    Trainers"
+                            Command="{Binding ShowTrainersCommand}"
+                            HorizontalContentAlignment="Left"
+                            Background="#26382B"
+                            Foreground="#B8E6C1"
+                            Padding="13"
+                            CornerRadius="7"/>
+                    <Button Content="▣    Exercises"
+                            Command="{Binding ShowExercisesCommand}"
+                            HorizontalContentAlignment="Left"
+                            Background="#26382B"
+                            Foreground="#B8E6C1"
+                            Padding="13"
+                            CornerRadius="7"/>
+                    <Button Content="Workout Logs"
+                            Command="{Binding ShowWorkoutLogsCommand}" />
+                    <Button Content="Training Plans"
+                            Command="{Binding ShowTrainingPlansCommand}" />
+                            
+                    <Button Content="Plan Exercises"
+                            Command="{Binding ShowPlanExercisesCommand}" />
+                    <Button Content="Settings"
+                            Command="{Binding ShowSettingsCommand}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="5">
+                    <Border Height="1" Background="#303B33"/>
+                    <TextBlock Text="FITNESS MANAGER"
+                               Foreground="#718078"
+                               FontSize="10"
+                               Margin="0,12,0,0"/>
+                    <TextBlock Text="Desktop Edition · 2026"
+                               Foreground="#AAB5AC"
+                               FontSize="11"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- DASHBOARD -->
+        <ScrollViewer Grid.Column="1"
+                      IsVisible="{Binding IsDashboardVisible}">
+            <StackPanel Margin="36" Spacing="25">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="OVERVIEW"
+                                   Foreground="#91B39A"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Dashboard"
+                                   Foreground="#F2F5F2"
+                                   FontSize="30"
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Welcome back. Here's your fitness business at a glance."
+                                   Foreground="#9BA89E"
+                                   FontSize="13"/>
+                    </StackPanel>
+
+                    <Border Grid.Column="1"
+                            Background="#202B23"
+                            CornerRadius="8"
+                            Padding="14,10"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding DatabaseStatus}"
+                                   Foreground="#9ED6A9"
+                                   FontSize="11"
+                                   FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
+
+                    <Border Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="TOTAL CLIENTS"
+                                       Foreground="#A2AEA4"
+                                       FontSize="11"/>
+                            <TextBlock Text="{Binding ClientCount}"
+                                       Foreground="#F2F5F2"
+                                       FontSize="34"
+                                       FontWeight="Bold"/>
+                            <TextBlock Text="Registered members"
+                                       Foreground="#8C9B90"
+                                       FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="TOTAL TRAINERS"
+                                       Foreground="#A2AEA4"
+                                       FontSize="11"/>
+                            <TextBlock Text="{Binding TrainerCount}"
+                                       Foreground="#F2F5F2"
+                                       FontSize="34"
+                                       FontWeight="Bold"/>
+                            <TextBlock Text="Fitness professionals"
+                                       Foreground="#8C9B90"
+                                       FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="EXERCISES"
+                                       Foreground="#A2AEA4"
+                                       FontSize="11"/>
+                            <TextBlock Text="{Binding ExerciseCount}"
+                                       Foreground="#F2F5F2"
+                                       FontSize="34"
+                                       FontWeight="Bold"/>
+                            <TextBlock Text="Exercise library"
+                                       Foreground="#8C9B90"
+                                       FontSize="12"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Background="#1B241E"
+                        BorderBrush="#303D33"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="22">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Quick Actions"
+                                   Foreground="#F2F5F2"
+                                   FontSize="18"
+                                   FontWeight="Bold"/>
+
+                        <TextBlock Text="Manage your fitness business."
+                                   Foreground="#9BA89E"/>
+
+                        <Button Content="+   Manage Clients"
+                                Command="{Binding ShowClientsCommand}"
+                                HorizontalAlignment="Left"
+                                Background="#355D3E"
+                                Foreground="White"
+                                Padding="16,12"
+                                CornerRadius="7"/>
+
+                        <Button Content="+   Manage Trainers"
+                                Command="{Binding ShowTrainersCommand}"
+                                HorizontalAlignment="Left"
+                                Background="#26382B"
+                                Foreground="#B8E6C1"
+                                Padding="16,12"
+                                CornerRadius="7"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- CLIENTS PAGE -->
+        <ScrollViewer Grid.Column="1"
+                      IsVisible="{Binding IsClientsVisible}">
+            <StackPanel Margin="36" Spacing="22">
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="WORKSPACE / CLIENTS"
+                               Foreground="#91B39A"
+                               FontSize="11"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Client Management"
+                               Foreground="#F2F5F2"
+                               FontSize="30"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Manage your registered fitness members."
+                               Foreground="#9BA89E"
+                               FontSize="13"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="1.2*,*"
+                      ColumnSpacing="18">
+
+                    <!-- CLIENT LIST -->
+                    <Border Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Registered Clients"
+                                           Foreground="#F2F5F2"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="1"
+                                        Content="↻ Refresh"
+                                        Command="{Binding LoadClientsCommand}"
+                                        Background="#26382B"
+                                        Foreground="#B8E6C1"
+                                        Padding="10,7"
+                                        CornerRadius="6"/>
+                            </Grid>
+
+                            <ListBox ItemsSource="{Binding Clients}"
+                                     SelectedItem="{Binding SelectedClient}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     MinHeight="400">
+
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ClientDto">
+                                        <Border Background="#263129"
+                                                CornerRadius="8"
+                                                Padding="12"
+                                                Margin="0,4">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="{Binding FirstName}"
+                                                           Foreground="#F2F5F2"
+                                                           FontSize="15"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding LastName}"
+                                                           Foreground="#F2F5F2"
+                                                           FontSize="15"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding Email}"
+                                                           Foreground="#AAB5AC"
+                                                           FontSize="12"/>
+                                                <TextBlock Text="{Binding Phone}"
+                                                           Foreground="#8C9B90"
+                                                           FontSize="11"/>
+                                                <TextBlock Text="{Binding ClientId, StringFormat='Client ID: {0}'}"
+                                                           Foreground="#8C9B90"
+                                                           FontSize="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- CLIENT FORM -->
+                    <Border Grid.Column="1"
+                            Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="13">
+                            <TextBlock Text="Client Details"
+                                       Foreground="#F2F5F2"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Select a client to edit, or add a new one."
+                                       Foreground="#9BA89E"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="First Name" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding FirstName}"
+                                     PlaceholderText="Enter first name"/>
+
+                            <TextBlock Text="Last Name" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding LastName}"
+                                     PlaceholderText="Enter last name"/>
+
+                            <TextBlock Text="Email" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding Email}"
+                                     PlaceholderText="Enter email address"/>
+
+                            <TextBlock Text="Phone" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding Phone}"
+                                     PlaceholderText="Enter phone number"/>
+
+                            <Button Content="+  New Client"
+                                    Command="{Binding AddNewClientCommand}"
+                                    Background="#26382B"
+                                    Foreground="#B8E6C1"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Save Client"
+                                    Command="{Binding SaveClientCommand}"
+                                    Background="#355D3E"
+                                    Foreground="White"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Delete Selected Client"
+                                    Command="{Binding DeleteClientCommand}"
+                                    Background="#542D2D"
+                                    Foreground="#FFDADA"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <TextBlock Text="{Binding Message}"
+                                       Foreground="#A8D9B0"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- TRAINERS PAGE -->
+        <ScrollViewer Grid.Column="1"
+                      IsVisible="{Binding IsTrainersVisible}">
+            <StackPanel Margin="36" Spacing="22">
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="WORKSPACE / TRAINERS"
+                               Foreground="#91B39A"
+                               FontSize="11"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Trainer Management"
+                               Foreground="#F2F5F2"
+                               FontSize="30"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Manage your fitness professionals."
+                               Foreground="#9BA89E"
+                               FontSize="13"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="1.2*,*"
+                      ColumnSpacing="18">
+
+                    <!-- TRAINER LIST -->
+                    <Border Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Registered Trainers"
+                                           Foreground="#F2F5F2"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="1"
+                                        Content="↻ Refresh"
+                                        Command="{Binding LoadTrainersCommand}"
+                                        Background="#26382B"
+                                        Foreground="#B8E6C1"
+                                        Padding="10,7"
+                                        CornerRadius="6"/>
+                            </Grid>
+
+                            <ListBox ItemsSource="{Binding Trainers}"
+                                     SelectedItem="{Binding SelectedTrainer}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     MinHeight="400">
+
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:TrainerDto">
+                                        <Border Background="#263129"
+                                                CornerRadius="8"
+                                                Padding="12"
+                                                Margin="0,4">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="{Binding FirstName}"
+                                                           Foreground="#F2F5F2"
+                                                           FontSize="15"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding LastName}"
+                                                           Foreground="#F2F5F2"
+                                                           FontSize="15"
+                                                           FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding Email}"
+                                                           Foreground="#AAB5AC"
+                                                           FontSize="12"/>
+                                                <TextBlock Text="{Binding Specialty}"
+                                                           Foreground="#A8D9B0"
+                                                           FontSize="12"/>
+                                                <TextBlock Text="{Binding TrainerId, StringFormat='Trainer ID: {0}'}"
+                                                           Foreground="#8C9B90"
+                                                           FontSize="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- TRAINER FORM -->
+                    <Border Grid.Column="1"
+                            Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="13">
+                            <TextBlock Text="Trainer Details"
+                                       Foreground="#F2F5F2"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Select a trainer to edit, or add a new one."
+                                       Foreground="#9BA89E"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="First Name" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding TrainerFirstName}"
+                                     PlaceholderText="Enter first name"/>
+
+                            <TextBlock Text="Last Name" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding TrainerLastName}"
+                                     PlaceholderText="Enter last name"/>
+
+                            <TextBlock Text="Email" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding TrainerEmail}"
+                                     PlaceholderText="Enter email address"/>
+
+                            <TextBlock Text="Specialty" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding TrainerSpecialty}"
+                                     PlaceholderText="e.g. Strength Training"/>
+
+                            <Button Content="+  New Trainer"
+                                    Command="{Binding AddNewTrainerCommand}"
+                                    Background="#26382B"
+                                    Foreground="#B8E6C1"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Save Trainer"
+                                    Command="{Binding SaveTrainerCommand}"
+                                    Background="#355D3E"
+                                    Foreground="White"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Delete Selected Trainer"
+                                    Command="{Binding DeleteTrainerCommand}"
+                                    Background="#542D2D"
+                                    Foreground="#FFDADA"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <TextBlock Text="{Binding TrainerMessage}"
+                                       Foreground="#A8D9B0"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- EXERCISES PAGE -->
+        <ScrollViewer Grid.Column="1"
+                      IsVisible="{Binding IsExercisesVisible}">
+            <StackPanel Margin="36" Spacing="22">
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="WORKSPACE / EXERCISES"
+                               Foreground="#91B39A"
+                               FontSize="11"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Exercise Management"
+                               Foreground="#F2F5F2"
+                               FontSize="30"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Manage your fitness exercise library."
+                               Foreground="#9BA89E"
+                               FontSize="13"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="1.2*,*"
+                      ColumnSpacing="18">
+
+                    <!-- EXERCISE LIST -->
+                    <Border Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Exercise Library"
+                                           Foreground="#F2F5F2"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           VerticalAlignment="Center"/>
+
+                                <Button Grid.Column="1"
+                                        Content="↻ Refresh"
+                                        Command="{Binding LoadExercisesCommand}"
+                                        Background="#26382B"
+                                        Foreground="#B8E6C1"
+                                        Padding="10,7"
+                                        CornerRadius="6"/>
+                            </Grid>
+
+                            <ListBox ItemsSource="{Binding Exercises}"
+                                     SelectedItem="{Binding SelectedExercise}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     MinHeight="400">
+
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ExerciseDto">
+                                        <Border Background="#263129"
+                                                CornerRadius="8"
+                                                Padding="12"
+                                                Margin="0,4">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="{Binding ExerciseName}"
+                                                           Foreground="#F2F5F2"
+                                                           FontSize="15"
+                                                           FontWeight="Bold"/>
+
+                                                <TextBlock Text="{Binding MuscleGroup}"
+                                                           Foreground="#A8D9B0"
+                                                           FontSize="12"/>
+
+                                                <TextBlock Text="{Binding Equipment}"
+                                                           Foreground="#AAB5AC"
+                                                           FontSize="12"/>
+
+                                                <TextBlock Text="{Binding Difficulty}"
+                                                           Foreground="#8C9B90"
+                                                           FontSize="11"/>
+
+                                                <TextBlock Text="{Binding ExerciseId, StringFormat='Exercise ID: {0}'}"
+                                                           Foreground="#8C9B90"
+                                                           FontSize="10"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- EXERCISE FORM -->
+                    <Border Grid.Column="1"
+                            Background="#1B241E"
+                            BorderBrush="#303D33"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+
+                        <StackPanel Spacing="13">
+                            <TextBlock Text="Exercise Details"
+                                       Foreground="#F2F5F2"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="Select an exercise to edit, or add a new one."
+                                       Foreground="#9BA89E"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Exercise Name" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding ExerciseName}"
+                                     PlaceholderText="e.g. Bench Press"/>
+
+                            <TextBlock Text="Muscle Group" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding MuscleGroup}"
+                                     PlaceholderText="e.g. Chest"/>
+
+                            <TextBlock Text="Equipment" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding Equipment}"
+                                     PlaceholderText="e.g. Barbell"/>
+
+                            <TextBlock Text="Difficulty" Foreground="#AAB5AC"/>
+                            <TextBox Text="{Binding Difficulty}"
+                                     PlaceholderText="e.g. Beginner"/>
+
+                            <Button Content="+  New Exercise"
+                                    Command="{Binding AddNewExerciseCommand}"
+                                    Background="#26382B"
+                                    Foreground="#B8E6C1"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Save Exercise"
+                                    Command="{Binding SaveExerciseCommand}"
+                                    Background="#355D3E"
+                                    Foreground="White"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <Button Content="Delete Selected Exercise"
+                                    Command="{Binding DeleteExerciseCommand}"
+                                    Background="#542D2D"
+                                    Foreground="#FFDADA"
+                                    Padding="12"
+                                    CornerRadius="7"/>
+
+                            <TextBlock Text="{Binding ExerciseMessage}"
+                                       Foreground="#A8D9B0"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <!-- WORKOUT LOGS PAGE -->
+<ScrollViewer IsVisible="{Binding IsWorkoutLogsVisible}">
+    <StackPanel Margin="36" Spacing="22">
+
+        <StackPanel Spacing="5">
+            <TextBlock Text="Workout Logs"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="White"/>
+            <TextBlock Text="Record and manage workout sessions."
+                       Foreground="#A0ADA4"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
+
+            <!-- Workout log list -->
+            <Border Grid.Column="0"
+                    Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Workout History"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+
+                    <ListBox ItemsSource="{Binding WorkoutLogs}"
+                             SelectedItem="{Binding SelectedWorkoutLog}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             MinHeight="300">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#253229"
+                                        CornerRadius="8"
+                                        Padding="12"
+                                        Margin="0,0,0,8">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="{Binding WorkoutDate, StringFormat='Date: {0:yyyy-MM-dd}'}"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding ExerciseId, StringFormat='Exercise ID: {0}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding Sets, StringFormat='Sets: {0}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding Reps, StringFormat='Reps: {0}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding WeightKg, StringFormat='Weight: {0} kg'}"
+                                                   Foreground="#B5C2B8"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Workout log form -->
+            <Border Grid.Column="1"
+                    Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Workout Details"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+
+                    <Button Content="+ New Workout Log"
+                            Command="{Binding AddNewWorkoutLogCommand}"
+                            HorizontalAlignment="Left"/>
+
+                    <TextBlock Text="Client" Foreground="#B5C2B8"/>
+                    <ComboBox ItemsSource="{Binding WorkoutLogClients}"
+                              SelectedItem="{Binding SelectedWorkoutLogClient}"
+                              PlaceholderText="Select client">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding FirstName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Exercise" Foreground="#B5C2B8"/>
+                    <ComboBox ItemsSource="{Binding WorkoutLogExercises}"
+                              SelectedItem="{Binding SelectedWorkoutLogExercise}"
+                              PlaceholderText="Select exercise">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ExerciseName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Status" Foreground="#B5C2B8"/>
+                    <ComboBox ItemsSource="{Binding WorkoutStatuses}"
+                              SelectedItem="{Binding SelectedWorkoutStatus}"
+                              PlaceholderText="Select status">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StatusName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Workout Date (yyyy-MM-dd)" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding WorkoutLogDate}"/>
+
+                    <TextBlock Text="Sets" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding WorkoutLogSets}"/>
+
+                    <TextBlock Text="Reps" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding WorkoutLogReps}"/>
+
+                    <TextBlock Text="Weight (kg)" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding WorkoutLogWeight}"/>
+
+                    <TextBlock Text="Notes" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding WorkoutLogNotes}"
+                             AcceptsReturn="True"
+                             MinHeight="65"/>
+
+                    <WrapPanel>
+                        <Button Content="Save Workout Log"
+                                Command="{Binding SaveWorkoutLogCommand}"/>
+                        <Button Content="Delete Selected"
+                                Command="{Binding DeleteWorkoutLogCommand}"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding WorkoutLogMessage}"
+                               Foreground="#8CCF9B"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</ScrollViewer>
+<!-- TRAINING PLANS PAGE -->
+<ScrollViewer Grid.Column="1"
+              IsVisible="{Binding IsTrainingPlansVisible}">
+    <StackPanel Margin="36" Spacing="22">
+
+        <StackPanel Spacing="5">
+            <TextBlock Text="WORKSPACE / TRAINING PLANS"
+                       Foreground="#91B39A"
+                       FontSize="11"
+                       FontWeight="Bold"/>
+            <TextBlock Text="Training Plan Management"
+                       Foreground="#F2F5F2"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+            <TextBlock Text="Create and manage client training plans."
+                       Foreground="#9BA89E"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
+
+            <!-- PLAN LIST -->
+            <Border Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+                <StackPanel Spacing="15">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Training Plans"
+                                   Foreground="White"
+                                   FontSize="20"
+                                   FontWeight="Bold"/>
+                        <Button Grid.Column="1"
+                                Content="Refresh"
+                                Command="{Binding LoadTrainingPlansCommand}"/>
+                    </Grid>
+
+                    <ListBox ItemsSource="{Binding TrainingPlans}"
+                             SelectedItem="{Binding SelectedTrainingPlan}"
+                             MinHeight="350"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:TrainingPlanDto">
+                                <Border Background="#253229"
+                                        CornerRadius="8"
+                                        Padding="12"
+                                        Margin="0,0,0,8">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="{Binding PlanName}"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"
+                                                   FontSize="15"/>
+                                        <TextBlock Text="{Binding StartDate, StringFormat='Start Date: {0:yyyy-MM-dd}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding DurationWeeks, StringFormat='Duration: {0} weeks'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding TrainingPlanId, StringFormat='Plan ID: {0}'}"
+                                                   Foreground="#8C9B90"
+                                                   FontSize="10"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- PLAN FORM -->
+            <Border Grid.Column="1"
+                    Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Plan Details"
+                               Foreground="White"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <Button Content="+ New Training Plan"
+                            Command="{Binding AddNewTrainingPlanCommand}"
+                            HorizontalAlignment="Left"/>
+
+                    <TextBlock Text="Plan Name" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanName}"
+                             PlaceholderText="Enter plan name"/>
+
+                    <TextBlock Text="Client" Foreground="#B5C2B8"/>
+                    <ComboBox ItemsSource="{Binding TrainingPlanClients}"
+                              SelectedItem="{Binding SelectedTrainingPlanClient}"
+                              PlaceholderText="Select client">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ClientDto">
+                                <TextBlock Text="{Binding FirstName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Trainer" Foreground="#B5C2B8"/>
+                    <ComboBox ItemsSource="{Binding TrainingPlanTrainers}"
+                              SelectedItem="{Binding SelectedTrainingPlanTrainer}"
+                              PlaceholderText="Select trainer">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:TrainerDto">
+                                <TextBlock Text="{Binding FirstName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Start Date (yyyy-MM-dd)" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanStartDate}"/>
+
+                    <TextBlock Text="Duration (weeks)" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanDurationWeeks}"/>
+
+                    <WrapPanel>
+                        <Button Content="Save Training Plan"
+                                Command="{Binding SaveTrainingPlanCommand}"/>
+                        <Button Content="Delete Selected"
+                                Command="{Binding DeleteTrainingPlanCommand}"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding TrainingPlanMessage}"
+                               Foreground="#8CCF9B"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</ScrollViewer>
+
+<!-- PLAN EXERCISES PAGE -->
+<ScrollViewer Grid.Column="1"
+              IsVisible="{Binding IsPlanExercisesVisible}">
+    <StackPanel Margin="36" Spacing="22">
+
+        <StackPanel Spacing="5">
+            <TextBlock Text="WORKSPACE / PLAN EXERCISES"
+                       Foreground="#91B39A"
+                       FontSize="11"
+                       FontWeight="Bold"/>
+            <TextBlock Text="Plan Exercise Management"
+                       Foreground="#F2F5F2"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+            <TextBlock Text="Assign exercises and manage sets, reps, and order."
+                       Foreground="#9BA89E"/>
+        </StackPanel>
+
+        <Border Background="#19221C"
+                CornerRadius="12"
+                Padding="20">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Select Training Plan"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="Bold"/>
+
+                <ComboBox ItemsSource="{Binding PlanExerciseTrainingPlans}"
+                          SelectedItem="{Binding SelectedPlanExerciseTrainingPlan}"
+                          PlaceholderText="Select a training plan">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:TrainingPlanDto">
+                            <TextBlock Text="{Binding PlanName}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
+
+            <!-- ASSIGNED EXERCISES -->
+            <Border Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+                <StackPanel Spacing="15">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Assigned Exercises"
+                                   Foreground="White"
+                                   FontSize="20"
+                                   FontWeight="Bold"/>
+                        <Button Grid.Column="1"
+                                Content="Refresh"
+                                Command="{Binding LoadPlanExercisesCommand}"/>
+                    </Grid>
+
+                    <ListBox ItemsSource="{Binding PlanExercises}"
+                             SelectedItem="{Binding SelectedPlanExercise}"
+                             MinHeight="350"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:PlanExerciseDto">
+                                <Border Background="#253229"
+                                        CornerRadius="8"
+                                        Padding="12"
+                                        Margin="0,0,0,8">
+                                    <StackPanel Spacing="5">
+                                        <TextBlock Text="{Binding ExerciseId, StringFormat='Exercise ID: {0}'}"
+                                                   Foreground="White"
+                                                   FontWeight="Bold"
+                                                   FontSize="15"/>
+                                        <TextBlock Text="{Binding Sets, StringFormat='Sets: {0}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding Reps, StringFormat='Reps: {0}'}"
+                                                   Foreground="#B5C2B8"/>
+                                        <TextBlock Text="{Binding OrderNumber, StringFormat='Order: {0}'}"
+                                                   Foreground="#8C9B90"
+                                                   FontSize="11"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- EXERCISE FORM -->
+            <Border Grid.Column="1"
+                    Background="#19221C"
+                    CornerRadius="12"
+                    Padding="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Exercise Details"
+                               Foreground="White"
+                               FontSize="20"
+                               FontWeight="Bold"/>
+
+                    <Button Content="+ Add Exercise"
+                            Command="{Binding AddNewPlanExerciseCommand}"
+                            HorizontalAlignment="Left"/>
+
+                    <TextBlock Text="Exercise"
+                               Foreground="#B5C2B8"/>
+
+                    <ComboBox ItemsSource="{Binding PlanExerciseOptions}"
+                              SelectedItem="{Binding SelectedPlanExerciseOption}"
+                              PlaceholderText="Select exercise">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ExerciseDto">
+                                <TextBlock Text="{Binding ExerciseName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="Sets" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanExerciseSets}"/>
+
+                    <TextBlock Text="Reps" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanExerciseReps}"/>
+
+                    <TextBlock Text="Order Number" Foreground="#B5C2B8"/>
+                    <TextBox Text="{Binding PlanExerciseOrder}"/>
+
+                    <WrapPanel>
+                        <Button Content="Save Exercise"
+                                Command="{Binding SavePlanExerciseCommand}"/>
+                        <Button Content="Delete Selected"
+                                Command="{Binding DeletePlanExerciseCommand}"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding PlanExerciseMessage}"
+                               Foreground="#8CCF9B"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</ScrollViewer>
+<!-- SETTINGS PAGE -->
+<ScrollViewer Grid.Column="1"
+              IsVisible="{Binding IsSettingsVisible}">
+    <StackPanel Margin="36" Spacing="22">
+
+        <StackPanel Spacing="5">
+            <TextBlock Text="WORKSPACE / SETTINGS"
+                       Foreground="#91B39A"
+                       FontSize="11"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Application Settings"
+                       Foreground="#F2F5F2"
+                       FontSize="28"
+                       FontWeight="Bold"/>
+        </StackPanel>
+
+        <Border Background="#202B24"
+                CornerRadius="12"
+                Padding="20">
+
+            <StackPanel Spacing="14">
+
+                <TextBlock Text="Configuration"
+                           Foreground="#F2F5F2"
+                           FontSize="18"
+                           FontWeight="Bold"/>
+
+                <ItemsControl ItemsSource="{Binding Settings}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:SettingDto">
+                            <Border Background="#2B382F"
+                                    CornerRadius="8"
+                                    Padding="14"
+                                    Margin="0,4">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="{Binding SettingKey}"
+                                               Foreground="#8CCF9B"
+                                               FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding SettingValue}"
+                                               Foreground="#F2F5F2"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding SettingsMessage}"
+                           Foreground="#8CCF9B"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+        </Border>
+
+        <Button Content="Refresh Settings"
+                Command="{Binding ShowSettingsCommand}"
+                HorizontalAlignment="Left"/>
+
+    </StackPanel>
+</ScrollViewer>
+</Grid>
+</Window>

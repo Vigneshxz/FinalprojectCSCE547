@@ -1,0 +1,40 @@
+
+@page "{id:int}"
+@model MinorProject3.Web.Pages.TrainingPlans.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Training Plan";
+}
+
+<h1>Delete Training Plan</h1>
+
+@if (Model.Plan != null)
+{
+    <div class="alert alert-warning">
+        Are you sure you want to delete this training plan?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Plan Name</dt>
+        <dd class="col-sm-9">@Model.Plan.PlanName</dd>
+
+        <dt class="col-sm-3">Client ID</dt>
+        <dd class="col-sm-9">@Model.Plan.ClientId</dd>
+
+        <dt class="col-sm-3">Trainer ID</dt>
+        <dd class="col-sm-9">@Model.Plan.TrainerId</dd>
+
+        <dt class="col-sm-3">Start Date</dt>
+        <dd class="col-sm-9">@Model.Plan.StartDate.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-3">Duration</dt>
+        <dd class="col-sm-9">@Model.Plan.DurationWeeks weeks</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" name="id" value="@Model.Plan.TrainingPlanId" />
+
+        <button type="submit" class="btn btn-danger">Delete Plan</button>
+        <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+    </form>
+}
