@@ -1,0 +1,81 @@
+@page
+@model MinorProject3.Web.Pages.WorkoutLogs.IndexModel
+
+@{
+    ViewData["Title"] = "Workout Logs";
+}
+
+<h1>Workout Logs</h1>
+
+<p>Track and manage client workout history.</p>
+
+<a asp-page="./Create" class="btn btn-success mb-3">
+    + Add Workout Log
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Client</th>
+            <th>Exercise</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Sets</th>
+            <th>Reps</th>
+            <th>Weight (kg)</th>
+            <th>Total Volume (kg)</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var log in Model.WorkoutLogs)
+        {
+            var client = Model.Clients.FirstOrDefault(
+                c => c.ClientId == log.ClientId);
+
+            var exercise = Model.Exercises.FirstOrDefault(
+                e => e.ExerciseId == log.ExerciseId);
+
+            var status = Model.WorkoutStatuses.FirstOrDefault(
+                s => s.WorkoutStatusId == log.WorkoutStatusId);
+
+            <tr>
+                <td>@log.WorkoutLogId</td>
+                <td>@(client == null ? log.ClientId.ToString() : $"{client.FirstName} {client.LastName}")</td>
+                <td>@(exercise?.ExerciseName ?? log.ExerciseId.ToString())</td>
+                <td>@(status?.StatusName ?? log.WorkoutStatusId.ToString())</td>
+                <td>@log.WorkoutDate.ToString("yyyy-MM-dd")</td>
+                <td>@log.Sets</td>
+                <td>@log.Reps</td>
+                <td>@log.WeightKg</td>
+
+                <td>
+                    @(log.Sets * log.Reps * log.WeightKg) kg
+                </td>
+
+                <td>@log.Notes</td>
+                <td>
+                    <a asp-page="./Edit"
+                       asp-route-id="@log.WorkoutLogId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="./Delete"
+                       asp-route-id="@log.WorkoutLogId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.WorkoutLogs.Count == 0)
+{
+    <p class="text-muted">No workout logs found.</p>
+}

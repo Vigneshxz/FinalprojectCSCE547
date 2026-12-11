@@ -1,0 +1,67 @@
+
+@page
+@model MinorProject3.Web.Pages.TrainingPlans.IndexModel
+
+@{
+    ViewData["Title"] = "Training Plans";
+}
+
+<h1>Training Plans</h1>
+
+<p>Manage training plans assigned to clients and trainers.</p>
+
+<a asp-page="./Create" class="btn btn-success mb-3">
+    + Add Training Plan
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Plan Name</th>
+            <th>Client</th>
+            <th>Trainer</th>
+            <th>Start Date</th>
+            <th>Duration (Weeks)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var plan in Model.TrainingPlans)
+        {
+            var client = Model.Clients.FirstOrDefault(
+                c => c.ClientId == plan.ClientId);
+
+            var trainer = Model.Trainers.FirstOrDefault(
+                t => t.TrainerId == plan.TrainerId);
+
+            <tr>
+                <td>@plan.TrainingPlanId</td>
+                <td>@plan.PlanName</td>
+                <td>@(client == null ? plan.ClientId.ToString() : $"{client.FirstName} {client.LastName}")</td>
+                <td>@(trainer == null ? plan.TrainerId.ToString() : $"{trainer.FirstName} {trainer.LastName}")</td>
+                <td>@plan.StartDate.ToString("yyyy-MM-dd")</td>
+                <td>@plan.DurationWeeks</td>
+                <td>
+                    <a asp-page="./Edit"
+                       asp-route-id="@plan.TrainingPlanId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="./Delete"
+                       asp-route-id="@plan.TrainingPlanId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.TrainingPlans.Count == 0)
+{
+    <p class="text-muted">No training plans found.</p>
+}

@@ -1,0 +1,55 @@
+
+@page
+@model MinorProject3.Web.Pages.TrainingPlans.CreateModel
+
+@{
+    ViewData["Title"] = "Add Training Plan";
+}
+
+<h1>Add Training Plan</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Plan.PlanName" class="form-label">Plan Name</label>
+        <input asp-for="Plan.PlanName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.ClientId" class="form-label">Client</label>
+        <select asp-for="Plan.ClientId" class="form-select" required>
+            <option value="">Select Client</option>
+            @foreach (var client in Model.Clients)
+            {
+                <option value="@client.ClientId">
+                    @client.FirstName @client.LastName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.TrainerId" class="form-label">Trainer</label>
+        <select asp-for="Plan.TrainerId" class="form-select" required>
+            <option value="">Select Trainer</option>
+            @foreach (var trainer in Model.Trainers)
+            {
+                <option value="@trainer.TrainerId">
+                    @trainer.FirstName @trainer.LastName
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.StartDate" class="form-label">Start Date</label>
+        <input asp-for="Plan.StartDate" type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Plan.DurationWeeks" class="form-label">Duration (Weeks)</label>
+        <input asp-for="Plan.DurationWeeks" type="number" min="1" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Plan</button>
+    <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+</form>

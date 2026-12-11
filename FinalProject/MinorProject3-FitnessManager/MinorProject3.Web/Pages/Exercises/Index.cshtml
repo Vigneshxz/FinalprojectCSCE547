@@ -1,0 +1,77 @@
+
+@page
+@model MinorProject3.Web.Pages.Exercises.IndexModel
+
+@{
+    ViewData["Title"] = "Exercises";
+}
+
+<h1>Gym Exercises</h1>
+
+<p>Manage the exercises available in our gym.</p>
+
+<a asp-page="./Create" class="btn btn-success mb-3">
+    + Add Exercise
+</a>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text"
+               name="SearchTerm"
+               value="@Model.SearchTerm"
+               class="form-control"
+               placeholder="Search by exercise, muscle group, or equipment" />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-page="./Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Exercise Name</th>
+            <th>Muscle Group</th>
+            <th>Equipment</th>
+            <th>Difficulty</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var exercise in Model.Exercises)
+        {
+            <tr>
+                <td>@exercise.ExerciseId</td>
+                <td>@exercise.ExerciseName</td>
+                <td>@exercise.MuscleGroup</td>
+                <td>@exercise.Equipment</td>
+                <td>@exercise.Difficulty</td>
+                <td>
+                    <a asp-page="./Edit"
+                       asp-route-id="@exercise.ExerciseId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="./Delete"
+                       asp-route-id="@exercise.ExerciseId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Exercises.Count == 0)
+{
+    <p class="text-muted">No exercises found.</p>
+}

@@ -1,0 +1,76 @@
+
+@page
+@model MinorProject3.Web.Pages.Trainers.IndexModel
+
+@{
+    ViewData["Title"] = "Trainers";
+}
+
+<h1>Gym Trainers</h1>
+
+<p>Manage all trainers registered in the gym.</p>
+
+<a asp-page="./Create" class="btn btn-success mb-3">
+    + Add Trainer
+</a>
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text"
+               name="SearchTerm"
+               value="@Model.SearchTerm"
+               class="form-control"
+               placeholder="Search by name or specialty" />
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a asp-page="./Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Specialty</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var trainer in Model.Trainers)
+        {
+            <tr>
+                <td>@trainer.TrainerId</td>
+                <td>@trainer.FirstName</td>
+                <td>@trainer.LastName</td>
+                <td>@trainer.Email</td>
+                <td>@trainer.Specialty</td>
+                <td>
+                    <a asp-page="./Edit"
+                       asp-route-id="@trainer.TrainerId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-page="./Delete"
+                       asp-route-id="@trainer.TrainerId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Trainers.Count == 0)
+{
+    <p class="text-muted">No trainers found.</p>
+}

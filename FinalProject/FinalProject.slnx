@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/MinorProject3-FitnessManager/">
+    <Project Path="MinorProject3-FitnessManager/MinorProject3.Data/MinorProject3.Data.csproj" />
+    <Project Path="MinorProject3-FitnessManager/MinorProject3.Web/MinorProject3.Web.csproj" />
+  </Folder>
+  <Folder Name="/MinorProject6/">
+    <Project Path="MinorProject6/MinorProject5.Api/MinorProject5.Api.csproj" />
+    <Project Path="MinorProject6/MinorProject5.Business/MinorProject5.Business.csproj" />
+    <Project Path="MinorProject6/MinorProject5.Client/MinorProject5.Client.csproj" />
+    <Project Path="MinorProject6/MinorProject5.Data/MinorProject5.Data.csproj" />
+  </Folder>
+  <Folder Name="/MinorProject6/MinorProject6.Functions/">
+    <Project Path="MinorProject6/MinorProject6.Functions/MinorProject6_Functions.csproj" />
+  </Folder>
+  <Folder Name="/MinorProject7/">
+    <Project Path="MinorProject7/MinorProject7.Business/MinorProject7.Business.csproj" />
+    <Project Path="MinorProject7/MinorProject7.Data/MinorProject7.Data.csproj" />
+    <Project Path="MinorProject7/MinorProject7.Desktop/MinorProject7.Desktop.csproj" />
+  </Folder>
+</Solution>
